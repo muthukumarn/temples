@@ -17,8 +17,7 @@ const _rawTemples: Temple[] = [
     location: 'Mayiladuthurai',
     description: 'The primary Shiva temple of Mayiladuthurai town, presiding over the entire region. The name Mayiladuthurai itself derives from this temple — "Mayil" meaning peacock.',
     significance: 'Goddess Parvati worshipped Shiva here in the form of a peahen (Mayil), giving the town its name.',
-    // Verified: hash 1/1e
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Gopuram_of_Mayuranathaswami_Temple.jpg/800px-Gopuram_of_Mayuranathaswami_Temple.jpg',
+    imageUrl: wm('Gopuram_of_Mayuranathaswami_Temple.jpg'),
   },
   {
     id: 'vallalar-koil',
@@ -26,8 +25,7 @@ const _rawTemples: Temple[] = [
     location: 'Mayiladuthurai',
     description: 'Located on the banks of the sacred Cauvery river, this ancient temple is celebrated for its exceptional Dakshinamurthy shrine.',
     significance: 'Famous for its Medha Dakshinamurthy shrine, highly revered for wisdom, education, and learning.',
-    // Verified: hash c/c4
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Mayuranathar_Temple%2C_Mayiladuthurai.jpg/800px-Mayuranathar_Temple%2C_Mayiladuthurai.jpg',
+    imageUrl: wm('Mayuranathar_Temple,_Mayiladuthurai.jpg'),
   },
   {
     id: 'moovalur',
@@ -59,8 +57,7 @@ const _rawTemples: Temple[] = [
     location: 'Vaidheeswaran Koil',
     description: 'Lord Shiva is worshipped here as the Divine Healer — "Vaidheeswaran" — and the sacred temple tank is believed to have curative properties.',
     significance: 'Angaraka (Mars) Navagraha Sthalam. Renowned throughout South India for healing diseases.',
-    // Verified: hash 5/5f
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Vaitheeswaran_Koil.JPG/800px-Vaitheeswaran_Koil.JPG',
+    imageUrl: wm('Vaitheeswaran_Koil.JPG'),
   },
   {
     id: 'sirkazhi-sattainathar',
@@ -68,7 +65,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'A grand temple complex where Shiva is worshipped simultaneously in three forms. One of the most historically significant temples in the delta.',
     significance: 'The birthplace of the great Tamil Shaivite saint Thirugnanasambandar, who was born here in the 7th century CE.',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Sattainathar_temple_Sirkazhi_03.jpg/800px-Sattainathar_temple_Sirkazhi_03.jpg',
+    imageUrl: wm('Sattainathar_temple_Sirkazhi_03.jpg'),
   },
   {
     id: 'thirukkadaiyur',
@@ -76,7 +73,7 @@ const _rawTemples: Temple[] = [
     location: 'Thirukkadaiyur',
     description: 'One of the most important temples for longevity and long life in Tamil Nadu. The 60th and 80th birthday milestone rituals (Sashtiabdapoorthi) are celebrated here.',
     significance: 'Lord Shiva is worshipped as the bestower of amrita (immortality). People travel from across India to celebrate milestone birthdays.',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Thirukkadaiyur_temple_tower.jpg/500px-Thirukkadaiyur_temple_tower.jpg',
+    imageUrl: wm('Thirukkadaiyur_temple_tower.jpg'),
   },
   {
     id: 'thiruvenkadu',
@@ -84,7 +81,7 @@ const _rawTemples: Temple[] = [
     location: 'Thiruvenkadu',
     description: 'Known as the "Kashi of the South", this ancient temple sits on the banks of the Cauvery and is one of the most revered Shiva temples in the region.',
     significance: 'Budha (Mercury) Navagraha Sthalam. Features the unique Agora Murthy form of Shiva, found nowhere else.',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Swetharanyeswarar_Temple1.jpg/330px-Swetharanyeswarar_Temple1.jpg',
+    imageUrl: wm('Swetharanyeswarar_Temple1.jpg'),
   },
   {
     id: 'thirunallar',
@@ -92,7 +89,7 @@ const _rawTemples: Temple[] = [
     location: 'Thirunallar',
     description: 'One of the most visited temples in South India, especially on Saturdays when devotees from across the country come to propitiate Lord Shani.',
     significance: 'Shani (Saturn) Navagraha Sthalam. The legendary King Nala was relieved of his afflictions from Saturn by worshipping here.',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Thirunallar_Dharbaranyeeswarar_Temple_and_Tank.jpg/800px-Thirunallar_Dharbaranyeeswarar_Temple_and_Tank.jpg',
+    imageUrl: wm('Thirunallar_Dharbaranyeeswarar_Temple_and_Tank.jpg'),
   },
   {
     id: 'kanjanur',
@@ -100,7 +97,7 @@ const _rawTemples: Temple[] = [
     location: 'Kanjanur',
     description: 'A unique Navagraha temple where Lord Shiva himself embodies and represents the planet Sukra (Venus), making this temple rare among Shiva temples.',
     significance: 'Sukra (Venus) Navagraha Sthalam. The presiding deity uniquely represents the planet Venus.',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Kanjanur_Sukkiran_Temple.jpg/800px-Kanjanur_Sukkiran_Temple.jpg',
+    imageUrl: wm('Kanjanur_Sukkiran_Temple.jpg'),
   },
   {
     id: 'thirunageswaram',
@@ -108,7 +105,7 @@ const _rawTemples: Temple[] = [
     location: 'Thirunageswaram',
     description: 'One of the most mystical temples in the region. The iconic ritual of milk abhishekam turning blue here draws thousands of devotees each year.',
     significance: 'Rahu (North Lunar Node) Navagraha Sthalam. Famous for the miraculous blue milk phenomenon during abhishekam.',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Sri_Naganathaswamy_Temple_-_Thirunageswaram.JPG/800px-Sri_Naganathaswamy_Temple_-_Thirunageswaram.JPG',
+    imageUrl: wm('Sri_Naganathaswamy_Temple_-_Thirunageswaram.JPG'),
   },
   {
     id: 'alangudi',
@@ -116,7 +113,7 @@ const _rawTemples: Temple[] = [
     location: 'Alangudi',
     description: 'Lord Shiva is worshipped here as the "Saviour from Dangers" — Apatsahayeswarar — making this a temple for those facing hardships.',
     significance: 'Guru (Jupiter) Navagraha Sthalam. Prayers here are believed to remove obstacles and grant wisdom.',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Alangudi_temple.JPG/800px-Alangudi_temple.JPG',
+    imageUrl: wm('Alangudi_temple.JPG'),
   },
   {
     id: 'thiruvavaduthurai',
@@ -142,8 +139,7 @@ const _rawTemples: Temple[] = [
     location: 'Suryanar Koil',
     description: 'The principal Navagraha temple for Surya (the Sun God). Unlike most temples where planetary deities are subsidiary, all nine Navagrahas have their own separate shrines here.',
     significance: 'The most comprehensive Navagraha temple — all nine planets are enshrined together in one sacred complex.',
-    // Verified: hash 8/8d
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Suryanar_Koil_in_Tamil_Nadu_JEG6875.jpg/800px-Suryanar_Koil_in_Tamil_Nadu_JEG6875.jpg',
+    imageUrl: wm('Suryanar_Koil_in_Tamil_Nadu_JEG6875.jpg'),
   },
   {
     id: 'thingalur',
@@ -159,7 +155,7 @@ const _rawTemples: Temple[] = [
     location: 'Keelaperumpallam',
     description: 'The Kethu (South Lunar Node) Navagraha Sthalam. One of the nine sacred planetary temples of Tamil Nadu, visited as part of the famous Navagraha circuit.',
     significance: 'Kethu Navagraha Sthalam. Prayers here are believed to alleviate the negative influences of Ketu in one\'s horoscope.',
-    imageUrl: wm('Keezhperumpallam_Temple.jpg'),
+    imageUrl: wm('Kethu_sthal.JPG'),
   },
 
   // ── Divya Desams — Kumbakonam Cluster ───────────────────────────────────────
@@ -169,8 +165,7 @@ const _rawTemples: Temple[] = [
     location: 'Kumbakonam',
     description: 'The largest and most important Vishnu temple in Kumbakonam and third in significance among all Divya Desams after Srirangam and Tirupati. The towering 11-tiered eastern gopuram is a masterpiece of Chola architecture.',
     significance: 'Third most important Divya Desam. The Lord holds a bow (Sarangam), a unique iconography.',
-    // Verified: hash 3/3b
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Kumbakonam-Sarangapani_Temple-WUS03048.jpg/800px-Kumbakonam-Sarangapani_Temple-WUS03048.jpg',
+    imageUrl: wm('Kumbakonam-Sarangapani_Temple-WUS03048.jpg'),
   },
   {
     id: 'oppiliappan',
@@ -178,7 +173,7 @@ const _rawTemples: Temple[] = [
     location: 'Kumbakonam',
     description: 'Called the "Srinivasa of the South", this Divya Desam is unique in that no salt is used in any offerings here. The presiding deity is Lord Oppiliappan, another name for Vishnu.',
     significance: 'Salt-less offerings (Uppilla-appan). The Lord made a promise to marry Lakshmi before she was mature — a unique mythology.',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Oppiliappan_Temple_%281340338005%29.jpg/500px-Oppiliappan_Temple_%281340338005%29.jpg',
+    imageUrl: wm('Oppiliappan_Temple_(1340338005).jpg'),
   },
   {
     id: 'nachiyar-koil',
@@ -234,7 +229,7 @@ const _rawTemples: Temple[] = [
     location: 'Kabisthalam',
     description: 'The site of Gajendra Moksham — the liberation of the elephant king. Vishnu is said to have rushed from Vaikuntham to rescue the elephant Gajendra from a crocodile\'s grip.',
     significance: 'The sacred site of Gajendra Moksham, where Vishnu saved the elephant king.',
-    imageUrl: wm('Kabisthalam_Perumal_Temple.jpg'),
+    imageUrl: wm('009_-_Thiru_Kavithalam.jpg'),
   },
   {
     id: 'thirukkoodaloor',
@@ -250,7 +245,7 @@ const _rawTemples: Temple[] = [
     location: 'Thirukkandiyur',
     description: 'An unusual Divya Desam connected with the mythology of Lord Shiva seeking relief from a curse. Vishnu is venerated here as the one who helped Shiva overcome his burden.',
     significance: 'The Brahmahatya dosha (curse) of Shiva was relieved here — one of few Vaishnava temples connected to Shaiva mythology.',
-    imageUrl: wm('Thirukkandiyur_Perumal_Temple.jpg'),
+    imageUrl: wm('Brahma_Kandeeswarar_temple_(11).jpg'),
   },
   {
     id: 'thirukkannamangai',
@@ -308,7 +303,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'Part of the sacred cluster of eleven Thirunangur Divya Desams near Sirkazhi. The eleven temples here are visited on the auspicious Thirunangur Eleven Garuda Seva day.',
     significance: 'Part of the sacred Thirunangur cluster of eleven Divya Desams — visited together on Garuda Seva day.',
-    imageUrl: wm('Thirunangur_Thirumanimadakoil_Temple.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
 
   // ── Divya Desams — Nagapattinam & Thirunangur ────────────────────────────────
@@ -334,7 +329,7 @@ const _rawTemples: Temple[] = [
     location: 'Nagapattinam',
     description: 'An ancient coastal Divya Desam in the port town of Nagapattinam, one of the oldest cities in South India. The temple has witnessed centuries of maritime trade and pilgrimage.',
     significance: 'Ancient coastal Divya Desam — one of the earliest known Vaishnava pilgrimage sites in the region.',
-    imageUrl: wm('Soundararajaperumal_Nagapattinam.jpg'),
+    imageUrl: wm('Thirunagai13.JPG'),
   },
   {
     id: 'sirkazhi-perumal',
@@ -342,7 +337,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'The Divya Desam where Vishnu is worshipped as Vamana — the dwarf avatar who transformed into the cosmic form of Trivikrama and measured all three worlds in three strides.',
     significance: 'Lord as Vamana / Trivikrama — the epic story of three cosmic strides to reclaim the three worlds.',
-    imageUrl: wm('Trivikrama_Perumal_Sirkazhi.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
   {
     id: 'thiruvaali',
@@ -350,7 +345,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'One of the pair of Divya Desams — Thiruvaali and Thirunagari — intimately associated with the saint-poet Thirumangai Azhwar who composed many hymns here.',
     significance: 'Part of the Thiruvaali-Thirunagari twin Divya Desam pair sung by Thirumangai Azhwar.',
-    imageUrl: wm('Thiruvaali_Thirunagari_Temple.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
   {
     id: 'thirunagari',
@@ -358,7 +353,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'The companion Divya Desam to Thiruvaali, visited together as a pair. The twin temples are an important stop on the Thirumangai Azhwar pilgrimage circuit.',
     significance: 'Part of the Thiruvaali-Thirunagari twin Divya Desam pair — both are visited together for full merit.',
-    imageUrl: wm('Thirunagari_Temple.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
   {
     id: 'vaikunda-vinnagaram',
@@ -374,7 +369,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'The Divya Desam where Krishna is worshipped as Kudamaadu Koothan — the dancer who balanced a pot on his head — a reference to the famous Kudamaadal dance.',
     significance: 'Krishna as the pot-balancing dancer — a joyful, celebratory form unique to this Thirunangur temple.',
-    imageUrl: wm('Thirunangur_Arimeya_Vinnagaram.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
   {
     id: 'thevanarthogai',
@@ -382,7 +377,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'One of the Thirunangur cluster Divya Desams, where the presiding deity is Madhava Perumal. The name Thevanarthogai means "where the Devas gathered".',
     significance: 'The sacred site where the Devas (celestial beings) assembled to worship Vishnu.',
-    imageUrl: wm('Thevanarthogai_Madhava_Perumal_Temple.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
   {
     id: 'vanpurushothamam',
@@ -390,7 +385,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'The Divya Desam where Vishnu is worshipped as the Supreme Person (Purushottama). Part of the Thirunangur eleven, this temple radiates great spiritual energy.',
     significance: 'Lord as Purushottama — the Supreme Person who transcends all. A deeply philosophical Divya Desam.',
-    imageUrl: wm('Vanpurushothamam_Perumal_Temple.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
   {
     id: 'semponsey-kovil',
@@ -398,7 +393,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'Called the "golden temple of Nangur", this Thirunangur Divya Desam is celebrated for its golden architecture and the gracious form of the Lord as the giver of great grace.',
     significance: 'The Golden Temple of Nangur — Perarulalan means "one of great grace".',
-    imageUrl: wm('Semponsey_Koil_Thirunangur.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
   {
     id: 'thiruttetriambalam',
@@ -406,7 +401,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'The Thirunangur Divya Desam featuring Ranganatha in the classic reclining posture (Shayana Thirukolam) on the divine serpent Adishesha.',
     significance: 'Ranganatha in reclining posture — one of the most serene and beautiful forms of Vishnu.',
-    imageUrl: wm('Thiruttetriambalam_Temple.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
   {
     id: 'thirumanikkoodam',
@@ -414,7 +409,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'The Varadaraja form of Vishnu — the giver of boons — is worshipped at this Thirunangur Divya Desam. Devotees come seeking the fulfilment of their dearest wishes.',
     significance: 'Varadaraja — the Lord who grants boons — making this a sought-after temple for devotees\' deepest prayers.',
-    imageUrl: wm('Thirumanikkoodam_Temple_Sirkazhi.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
   {
     id: 'thirukavalampadi',
@@ -422,7 +417,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'One of the Thirunangur Divya Desams where Krishna is worshipped as Gopala — the divine cowherd who protected the village and its people.',
     significance: 'Krishna as the divine protector-cowherd, deeply beloved by devotees who seek his pastoral grace.',
-    imageUrl: wm('Thirukavalampadi_Gopala_Krishna_Temple.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
   {
     id: 'thiruparthanpalli',
@@ -430,7 +425,7 @@ const _rawTemples: Temple[] = [
     location: 'Sirkazhi',
     description: 'The last of the eleven Thirunangur Divya Desams. This temple is associated with Arjuna from the Mahabharata and the divine guidance Vishnu provided to the Pandava hero.',
     significance: 'Associated with Arjuna (Partha) — Lord Vishnu as the divine patron of the great Pandava warrior.',
-    imageUrl: wm('Thiruparthanpalli_Temple_Sirkazhi.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
 
   // ── Divya Desams — Thanjavur & Chidambaram ───────────────────────────────────
@@ -456,7 +451,7 @@ const _rawTemples: Temple[] = [
     location: 'Srimushnam',
     description: 'The final Divya Desam on the regional circuit, located in Srimushnam. This Abhimana Sthalam (temple of special sanctity) features Vishnu in the rare Varaha (boar) avatar form.',
     significance: 'Vishnu as Bhuvaraha — the cosmic boar avatar that rescued the earth. Completing the pilgrimage here is considered highly meritorious.',
-    imageUrl: wm('Srimushnam_Bhuvaraha_Perumal_Temple.jpg'),
+    imageUrl: wm('Srimushnam Varahaperumal temple gopuram.jpg'),
   },
 ];
 
