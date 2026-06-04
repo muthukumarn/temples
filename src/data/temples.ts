@@ -64,7 +64,7 @@ export const temples: Temple[] = [
     location: 'Sirkazhi',
     description: 'A grand temple complex where Shiva is worshipped simultaneously in three forms. One of the most historically significant temples in the delta.',
     significance: 'The birthplace of the great Tamil Shaivite saint Thirugnanasambandar, who was born here in the 7th century CE.',
-    imageUrl: wm('Sirkazhi_Sattanathar_Temple.jpg'),
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Sattainathar_temple_Sirkazhi_03.jpg/800px-Sattainathar_temple_Sirkazhi_03.jpg',
   },
   {
     id: 'thirukkadaiyur',
@@ -72,7 +72,7 @@ export const temples: Temple[] = [
     location: 'Thirukkadaiyur',
     description: 'One of the most important temples for longevity and long life in Tamil Nadu. The 60th and 80th birthday milestone rituals (Sashtiabdapoorthi) are celebrated here.',
     significance: 'Lord Shiva is worshipped as the bestower of amrita (immortality). People travel from across India to celebrate milestone birthdays.',
-    imageUrl: wm('Thirukkadaiyur_Temple_Gopuram.jpg'),
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Thirukkadaiyur_temple_tower.jpg/500px-Thirukkadaiyur_temple_tower.jpg',
   },
   {
     id: 'thiruvenkadu',
@@ -80,7 +80,7 @@ export const temples: Temple[] = [
     location: 'Thiruvenkadu',
     description: 'Known as the "Kashi of the South", this ancient temple sits on the banks of the Cauvery and is one of the most revered Shiva temples in the region.',
     significance: 'Budha (Mercury) Navagraha Sthalam. Features the unique Agora Murthy form of Shiva, found nowhere else.',
-    imageUrl: wm('Thiruvenkadu_Temple.jpg'),
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Swetharanyeswarar_Temple1.jpg/330px-Swetharanyeswarar_Temple1.jpg',
   },
   {
     id: 'thirunallar',
@@ -88,7 +88,7 @@ export const temples: Temple[] = [
     location: 'Thirunallar',
     description: 'One of the most visited temples in South India, especially on Saturdays when devotees from across the country come to propitiate Lord Shani.',
     significance: 'Shani (Saturn) Navagraha Sthalam. The legendary King Nala was relieved of his afflictions from Saturn by worshipping here.',
-    imageUrl: wm('Thirunallar_Saniswaran_Temple.jpg'),
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Thirunallar_Dharbaranyeeswarar_Temple_and_Tank.jpg/800px-Thirunallar_Dharbaranyeeswarar_Temple_and_Tank.jpg',
   },
   {
     id: 'kanjanur',
@@ -96,7 +96,7 @@ export const temples: Temple[] = [
     location: 'Kanjanur',
     description: 'A unique Navagraha temple where Lord Shiva himself embodies and represents the planet Sukra (Venus), making this temple rare among Shiva temples.',
     significance: 'Sukra (Venus) Navagraha Sthalam. The presiding deity uniquely represents the planet Venus.',
-    imageUrl: wm('Agneeswarar_Temple_Kanjanur.jpg'),
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Kanjanur_Sukkiran_Temple.jpg/800px-Kanjanur_Sukkiran_Temple.jpg',
   },
   {
     id: 'thirunageswaram',
@@ -104,7 +104,7 @@ export const temples: Temple[] = [
     location: 'Thirunageswaram',
     description: 'One of the most mystical temples in the region. The iconic ritual of milk abhishekam turning blue here draws thousands of devotees each year.',
     significance: 'Rahu (North Lunar Node) Navagraha Sthalam. Famous for the miraculous blue milk phenomenon during abhishekam.',
-    imageUrl: wm('Thirunageswaram_Temple.jpg'),
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Sri_Naganathaswamy_Temple_-_Thirunageswaram.JPG/800px-Sri_Naganathaswamy_Temple_-_Thirunageswaram.JPG',
   },
   {
     id: 'alangudi',
@@ -112,7 +112,7 @@ export const temples: Temple[] = [
     location: 'Alangudi',
     description: 'Lord Shiva is worshipped here as the "Saviour from Dangers" — Apatsahayeswarar — making this a temple for those facing hardships.',
     significance: 'Guru (Jupiter) Navagraha Sthalam. Prayers here are believed to remove obstacles and grant wisdom.',
-    imageUrl: wm('Alangudi_Guru_Temple.jpg'),
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Alangudi_temple.JPG/800px-Alangudi_temple.JPG',
   },
   {
     id: 'thiruvavaduthurai',
@@ -174,7 +174,7 @@ export const temples: Temple[] = [
     location: 'Kumbakonam',
     description: 'Called the "Srinivasa of the South", this Divya Desam is unique in that no salt is used in any offerings here. The presiding deity is Lord Oppiliappan, another name for Vishnu.',
     significance: 'Salt-less offerings (Uppilla-appan). The Lord made a promise to marry Lakshmi before she was mature — a unique mythology.',
-    imageUrl: wm('Oppiliappan_Temple.jpg'),
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Oppiliappan_Temple_%281340338005%29.jpg/500px-Oppiliappan_Temple_%281340338005%29.jpg',
   },
   {
     id: 'nachiyar-koil',
