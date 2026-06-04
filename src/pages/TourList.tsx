@@ -3,24 +3,30 @@ import { useNavigate } from 'react-router-dom';
 import { tours, temples } from '../data/temples';
 import { Clock, ArrowRight, Building2 } from 'lucide-react';
 import ImageWithFallback from '../components/ImageWithFallback';
+import { siteConfig, type SiteCategory } from '../config/site';
 
-type Category = 'all' | 'divya-desam' | 'navagraha' | 'shivalayam';
+type Category = 'all' | SiteCategory;
 
-const LABELS: Record<Category, string> = {
-  'all':          'All Tours',
-  'divya-desam':  'Divya Desams',
-  'navagraha':    'Navagraha',
-  'shivalayam':   'Shivalayams',
+const LABELS: Record<string, string> = {
+  'all':         'All Tours',
+  'divya-desam': 'Divya Desams',
+  'navagraha':   'Navagraha',
+  'shivalayam':  'Shivalayams',
 };
 
 const badgeClass = (cat: string) =>
   cat === 'divya-desam' ? 'badge-divya' : cat === 'navagraha' ? 'badge-navagraha' : 'badge-shivalayam';
 
+// On category sub-sites, start filtered and hide the filter tabs
+const siteCat = siteConfig.category;
+const baseTours = siteCat === 'all' ? tours : tours.filter(t => t.category === siteCat);
+
 const TourList: React.FC = () => {
   const navigate = useNavigate();
   const [filter, setFilter] = useState<Category>('all');
 
-  const filtered = filter === 'all' ? tours : tours.filter(t => t.category === filter);
+  const filtered = filter === 'all' ? baseTours : baseTours.filter(t => t.category === filter);
+  const showFilterTabs = siteCat === 'all';
 
   return (
     <div>
@@ -41,18 +47,20 @@ const TourList: React.FC = () => {
       </div>
 
       <div className="container" style={{ padding: '3rem 1.5rem 5rem' }}>
-        {/* Filter */}
-        <div className="filter-tabs">
-          {(Object.keys(LABELS) as Category[]).map(cat => (
-            <button
-              key={cat}
-              className={`filter-tab${filter === cat ? ' active' : ''}`}
-              onClick={() => setFilter(cat)}
-            >
-              {LABELS[cat]}
-            </button>
-          ))}
-        </div>
+        {/* Filter — hidden on category sub-sites */}
+        {showFilterTabs && (
+          <div className="filter-tabs">
+            {(Object.keys(LABELS) as Category[]).map(cat => (
+              <button
+                key={cat}
+                className={`filter-tab${filter === cat ? ' active' : ''}`}
+                onClick={() => setFilter(cat)}
+              >
+                {LABELS[cat]}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="grid-3">
           {filtered.map(tour => {

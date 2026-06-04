@@ -22,7 +22,8 @@ export const temples: Temple[] = [
     location: 'Mayiladuthurai',
     description: 'Located on the banks of the sacred Cauvery river, this ancient temple is celebrated for its exceptional Dakshinamurthy shrine.',
     significance: 'Famous for its Medha Dakshinamurthy shrine, highly revered for wisdom, education, and learning.',
-    imageUrl: wm('Mayuranathar_Temple,_Mayiladuthurai.jpg'),
+    // Verified: hash c/c4
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Mayuranathar_Temple%2C_Mayiladuthurai.jpg/800px-Mayuranathar_Temple%2C_Mayiladuthurai.jpg',
   },
   {
     id: 'moovalur',
