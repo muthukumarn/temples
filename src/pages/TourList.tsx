@@ -1,51 +1,93 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { tours, temples } from '../data/temples';
-import { Clock, MapPin } from 'lucide-react';
+import { Clock, ArrowRight, Building2 } from 'lucide-react';
 import ImageWithFallback from '../components/ImageWithFallback';
+
+type Category = 'all' | 'divya-desam' | 'navagraha' | 'shivalayam';
+
+const LABELS: Record<Category, string> = {
+  'all':          'All Tours',
+  'divya-desam':  'Divya Desams',
+  'navagraha':    'Navagraha',
+  'shivalayam':   'Shivalayams',
+};
+
+const badgeClass = (cat: string) =>
+  cat === 'divya-desam' ? 'badge-divya' : cat === 'navagraha' ? 'badge-navagraha' : 'badge-shivalayam';
 
 const TourList: React.FC = () => {
   const navigate = useNavigate();
+  const [filter, setFilter] = useState<Category>('all');
+
+  const filtered = filter === 'all' ? tours : tours.filter(t => t.category === filter);
 
   return (
-    <div className="container" style={{ padding: '4rem 1rem' }}>
-      <h1 style={{ textAlign: 'center', marginBottom: '3rem', color: 'var(--color-deep-red)' }}>Our Pilgrimage Packages</h1>
-      
-      <div className="grid">
-        {tours.map((tour) => {
-          // Get the first temple image for the card
-          const firstTemple = temples.find(t => t.id === tour.templeIds[0]);
-          
-          return (
-            <div key={tour.id} className="card" onClick={() => navigate(`/tours/${tour.id}`)}>
-              <ImageWithFallback src={firstTemple?.imageUrl} alt={tour.title} className="card-image" />
-              <div className="card-content">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                  <span style={{ 
-                    backgroundColor: 'var(--color-cream)', 
-                    color: 'var(--color-deep-red)', 
-                    padding: '0.25rem 0.5rem', 
-                    borderRadius: '4px',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase'
-                  }}>
-                    {tour.category.replace('-', ' ')}
-                  </span>
-                  <div style={{ display: 'flex', alignItems: 'center', fontSize: '0.875rem', color: '#666' }}>
-                    <Clock size={14} style={{ marginRight: '4px' }} />
-                    {tour.duration}
+    <div>
+      {/* Page header */}
+      <div style={{ background: 'var(--text-dark)', padding: '4.5rem 0 3.5rem', color: 'white' }}>
+        <div className="container">
+          <div style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold-light)', marginBottom: '1rem' }}>
+            Sacred Journeys
+          </div>
+          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'white', marginBottom: '0.875rem', fontWeight: 600 }}>
+            Our Pilgrimage Packages
+          </h1>
+          <p style={{ color: 'rgba(255,255,255,0.6)', maxWidth: '500px', lineHeight: 1.75 }}>
+            Five carefully curated tours covering 60+ temples across three traditions,
+            all based from the serene village of Mathirimangala.
+          </p>
+        </div>
+      </div>
+
+      <div className="container" style={{ padding: '3rem 1.5rem 5rem' }}>
+        {/* Filter */}
+        <div className="filter-tabs">
+          {(Object.keys(LABELS) as Category[]).map(cat => (
+            <button
+              key={cat}
+              className={`filter-tab${filter === cat ? ' active' : ''}`}
+              onClick={() => setFilter(cat)}
+            >
+              {LABELS[cat]}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid-3">
+          {filtered.map(tour => {
+            const coverTemple = temples.find(t => t.id === tour.templeIds[0]);
+            return (
+              <div key={tour.id} className="card" onClick={() => navigate(`/tours/${tour.id}`)}>
+                <div className="card-image-wrap">
+                  <ImageWithFallback src={coverTemple?.imageUrl} alt={tour.title} className="card-image" />
+                  <div style={{ position: 'absolute', top: '0.875rem', left: '0.875rem' }}>
+                    <span className={`badge ${badgeClass(tour.category)}`}>
+                      {tour.category.replace('-', ' ')}
+                    </span>
                   </div>
                 </div>
-                <h3 className="card-title">{tour.title}</h3>
-                <p className="card-subtitle">{tour.description}</p>
-                <div style={{ display: 'flex', alignItems: 'center', color: 'var(--color-saffron)', fontWeight: 600 }}>
-                  View Details <Clock size={16} style={{ marginLeft: '8px' }} />
+                <div className="card-content">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                      <Clock size={12} /> {tour.duration}
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                      <Building2 size={12} /> {tour.templeIds.length} temples
+                    </div>
+                  </div>
+                  <h3 className="card-title">{tour.title}</h3>
+                  <p style={{ fontSize: '0.87rem', color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1.25rem' }}>
+                    {tour.description}
+                  </p>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--maroon)', fontWeight: 600, fontSize: '0.84rem' }}>
+                    View Temples <ArrowRight size={13} />
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );
