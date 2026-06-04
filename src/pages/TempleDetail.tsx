@@ -4,7 +4,6 @@ import { temples, tours } from '../data/temples';
 import {
   ArrowLeft, MapPin, Sparkles, Mail, Building2,
   Clock, ChevronLeft, ChevronRight, Calendar, Star,
-  Navigation,
 } from 'lucide-react';
 import ImageWithFallback from '../components/ImageWithFallback';
 
@@ -197,27 +196,25 @@ const TempleDetail: React.FC = () => {
               </div>
             )}
 
-            {/* How to reach (generic based on location) */}
+            {/* Visitor etiquette */}
             <div style={{ marginBottom: '2.5rem' }}>
-              <span className="section-label">How to Reach</span>
-              <div className="info-card" style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                <Navigation size={20} color="var(--maroon)" style={{ marginTop: 2, flexShrink: 0 }} />
-                <div>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--text-mid)', lineHeight: 1.75 }}>
-                    {temple.location} is well-connected by road. The nearest railway station is{' '}
-                    {temple.location === 'Kumbakonam' ? 'Kumbakonam (KMU)' :
-                      temple.location === 'Mayiladuthurai' ? 'Mayiladuthurai (MV)' :
-                        'Mayiladuthurai or Kumbakonam'}, with regular trains from Chennai and Thanjavur.
-                    Auto-rickshaws and taxis are available from both stations to the temple.
-                  </p>
-                  <a
-                    href={`https://maps.google.com/maps/search/${encodeURIComponent(temple.name + ', ' + temple.location + ', Tamil Nadu')}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', marginTop: '0.75rem', fontSize: '0.84rem', fontWeight: 600, color: 'var(--maroon)' }}
-                  >
-                    <MapPin size={13} /> Open in Google Maps
-                  </a>
+              <span className="section-label">Visitor Etiquette</span>
+              <div className="info-grid">
+                <div className="info-card">
+                  <div className="info-card-label">Dress Code</div>
+                  <div className="info-card-value">Traditional attire preferred — dhoti or saree. Modest clothing required; shorts and sleeveless tops are not permitted inside the sanctum.</div>
+                </div>
+                <div className="info-card">
+                  <div className="info-card-label">Footwear</div>
+                  <div className="info-card-value">Remove footwear before entering the temple premises. Shoe-keeping counters are available at most temple entrances.</div>
+                </div>
+                <div className="info-card">
+                  <div className="info-card-label">Photography</div>
+                  <div className="info-card-value">Photography is permitted in outer courtyards. Flash photography and photography inside the sanctum sanctorum is generally not allowed.</div>
+                </div>
+                <div className="info-card">
+                  <div className="info-card-label">Offerings & Prasadam</div>
+                  <div className="info-card-value">Flowers, fruits, and coconuts are offered at the temple. Prasadam (blessed food) is distributed after puja — receive with both hands.</div>
                 </div>
               </div>
             </div>
@@ -257,13 +254,6 @@ const TempleDetail: React.FC = () => {
                 </p>
               </div>
               <div style={{ padding: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '1.25rem' }}>
-                  <MapPin size={15} color="var(--maroon)" style={{ marginTop: 2, flexShrink: 0 }} />
-                  <div>
-                    <div className="info-card-label">Location</div>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 500 }}>{temple.location}, Tamil Nadu</div>
-                  </div>
-                </div>
                 {temple.openHours && (
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '1.25rem' }}>
                     <Clock size={15} color="var(--maroon)" style={{ marginTop: 2, flexShrink: 0 }} />
@@ -286,7 +276,7 @@ const TempleDetail: React.FC = () => {
             <div style={{ background: 'var(--white)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-md)', overflow: 'hidden', border: '1px solid rgba(13,7,5,0.05)' }}>
               <div style={{ padding: '1rem 1.25rem 0.75rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <MapPin size={15} color="var(--maroon)" />
-                <span style={{ fontFamily: 'var(--font-heading)', fontSize: '1.05rem', fontWeight: 600 }}>Location</span>
+                <span style={{ fontFamily: 'var(--font-heading)', fontSize: '1.05rem', fontWeight: 600 }}>{temple.location}, Tamil Nadu</span>
               </div>
               <iframe
                 title={`Map — ${temple.name}`}
