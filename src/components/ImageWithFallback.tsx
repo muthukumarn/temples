@@ -7,7 +7,8 @@ interface ImageWithFallbackProps extends React.ImgHTMLAttributes<HTMLImageElemen
 const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({ 
   src, 
   alt, 
-  fallbackSrc = 'https://images.unsplash.com/photo-1544833058-e70f9ca25c17?auto=format&fit=crop&q=80&w=800',
+  // Verified Wikimedia Commons image of Sarangapani Temple, Kumbakonam
+  fallbackSrc = 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Kumbakonam-Sarangapani_Temple-WUS03048.jpg/800px-Kumbakonam-Sarangapani_Temple-WUS03048.jpg',
   className,
   ...props 
 }) => {

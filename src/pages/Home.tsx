@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Users, Shield, Star } from 'lucide-react';
 import ImageWithFallback from '../components/ImageWithFallback';
 
-const HERO_IMG  = 'https://images.unsplash.com/photo-1544833058-e70f9ca25c17?auto=format&fit=crop&q=80&w=1920&h=1080';
-const ABOUT_IMG = 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&q=80&w=900';
+// Verified Wikimedia Commons images (correct hash paths)
+const HERO_IMG  = 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Gopuram_of_Mayuranathaswami_Temple.jpg/1200px-Gopuram_of_Mayuranathaswami_Temple.jpg';
+const ABOUT_IMG = 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Kumbakonam-Sarangapani_Temple-WUS03048.jpg/800px-Kumbakonam-Sarangapani_Temple-WUS03048.jpg';
 
 const stats = [
   ['60+', 'Sacred Temples'],
@@ -21,7 +22,7 @@ const categories = [
     badgeClass: 'badge-divya',
     color: '#92400E',
     tourId: 'dd-36',
-    img: 'https://upload.wikimedia.org/wikipedia/commons/b/b1/Kumbakonam-Sarangapani_Temple-WUS03048.jpg',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Kumbakonam-Sarangapani_Temple-WUS03048.jpg/800px-Kumbakonam-Sarangapani_Temple-WUS03048.jpg',
   },
   {
     title: 'Navagraha Temples',
@@ -30,7 +31,7 @@ const categories = [
     badgeClass: 'badge-navagraha',
     color: '#4C1D95',
     tourId: 'navagraha-tour',
-    img: 'https://upload.wikimedia.org/wikipedia/commons/5/52/Suryanar_Koil.jpg',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Suryanar_Koil_in_Tamil_Nadu_JEG6875.jpg/800px-Suryanar_Koil_in_Tamil_Nadu_JEG6875.jpg',
   },
   {
     title: 'Shivalayams',
@@ -39,7 +40,7 @@ const categories = [
     badgeClass: 'badge-shivalayam',
     color: '#831843',
     tourId: 'shivalayam-tour',
-    img: 'https://upload.wikimedia.org/wikipedia/commons/b/b1/Gopuram_of_Mayuranathaswami_Temple.jpg',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Gopuram_of_Mayuranathaswami_Temple.jpg/800px-Gopuram_of_Mayuranathaswami_Temple.jpg',
   },
 ];
 
