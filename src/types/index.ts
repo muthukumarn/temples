@@ -5,6 +5,15 @@ export interface Temple {
   description: string;
   significance: string;
   imageUrl: string;
+
+  // Enrichment (optional — add as known)
+  deity?: string;
+  period?: string;
+  builtBy?: string;
+  architecture?: string;
+  festivals?: string;
+  openHours?: string;
+  coordinates?: { lat: number; lng: number };
 }
 
 export interface TourPackage {

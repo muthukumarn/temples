@@ -12,7 +12,10 @@ const TempleList: React.FC = () => {
   const navigate = useNavigate();
 
   const tour = tours.find(t => t.id === tourId);
-  const tourTemples = temples.filter(t => tour?.templeIds.includes(t.id));
+  // Preserve tour order from templeIds array
+  const tourTemples = tour
+    ? tour.templeIds.map(id => temples.find(t => t.id === id)!).filter(Boolean)
+    : [];
 
   if (!tour) {
     return (
@@ -62,39 +65,19 @@ const TempleList: React.FC = () => {
           {tourTemples.map((temple, idx) => (
             <div
               key={temple.id}
-              className="card"
-              onClick={() => navigate(`/temples/${temple.id}`)}
+              className="img-card"
+              onClick={() => navigate(`/temples/${temple.id}`, { state: { tourId } })}
             >
-              <div className="card-image-wrap">
-                <ImageWithFallback
-                  src={temple.imageUrl}
-                  alt={temple.name}
-                  className="card-image"
-                  style={{ height: '175px' }}
-                />
-                <div style={{
-                  position: 'absolute', top: '0.65rem', left: '0.65rem',
-                  background: 'rgba(15,10,5,0.62)', color: 'rgba(255,255,255,0.9)',
-                  borderRadius: '6px', padding: '0.18rem 0.55rem',
-                  fontSize: '0.68rem', fontWeight: 600, letterSpacing: '0.04em',
-                }}>
-                  #{idx + 1}
-                </div>
+              <ImageWithFallback src={temple.imageUrl} alt={temple.name} />
+              <div className="img-card-overlay" />
+              <div className="img-card-top">
+                <div className="img-card-num">#{idx + 1}</div>
               </div>
-              <div className="card-content">
-                <h3 className="card-title" style={{ fontSize: '1.05rem' }}>{temple.name}</h3>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '0.65rem' }}>
+              <div className="img-card-content">
+                <div className="img-card-title" style={{ fontSize: '1.1rem' }}>{temple.name}</div>
+                <div className="img-card-meta">
                   <MapPin size={11} /> {temple.location}
                 </div>
-                <p style={{
-                  fontSize: '0.81rem', color: 'var(--text-muted)', lineHeight: 1.65,
-                  display: '-webkit-box',
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: 'vertical',
-                  overflow: 'hidden',
-                }}>
-                  {temple.significance}
-                </p>
               </div>
             </div>
           ))}

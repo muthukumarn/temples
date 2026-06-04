@@ -1,11 +1,15 @@
 import type { Temple, TourPackage } from '../types';
+import { templeEnrichment } from './enrichment';
+
+// Merge enrichment data after the raw array is built
+const enrich = (t: Temple): Temple => ({ ...t, ...templeEnrichment[t.id] });
 
 // Helper to build Wikimedia Commons Special:FilePath URLs
 // This API handles the hash prefix automatically and redirects to the actual image.
 const wm = (filename: string) =>
   `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}?width=800`;
 
-export const temples: Temple[] = [
+const _rawTemples: Temple[] = [
   // ── Shivalayams (15) ────────────────────────────────────────────────────────
   {
     id: 'mayuranathaswamy',
@@ -47,7 +51,7 @@ export const temples: Temple[] = [
     location: 'Thiruvelvikudi',
     description: 'Close to Thirumanancheri, this temple is intimately connected to the divine marriage narrative and forms part of the sacred circuit.',
     significance: 'The site where the Vedic fire rituals (Velvi / Yagam) for the divine marriage of Shiva and Parvati were performed.',
-    imageUrl: wm('Thiruvelvikudi_Temple.jpg'),
+    imageUrl: wm('Tiruvelvikkudi kalyana sundaresvarar temple1.jpg'),
   },
   {
     id: 'vaidheeswaran-koil',
@@ -120,7 +124,7 @@ export const temples: Temple[] = [
     location: 'Thiruvavaduthurai',
     description: 'An ancient and architecturally grand temple on the banks of the Cauvery. The Adheenam (Shaivite monastery) here is one of the oldest in Tamil Nadu.',
     significance: 'Home to one of the largest Nandi statues in India, and a renowned seat of Shaivite learning.',
-    imageUrl: wm('Thiruvaduthurai_Adheenam.jpg'),
+    imageUrl: wm('Thiruvavaduthurai3.JPG'),
   },
   {
     id: 'thirukorukkai',
@@ -147,7 +151,7 @@ export const temples: Temple[] = [
     location: 'Thingalur',
     description: 'The Chandra (Moon) Navagraha Sthalam. The presiding Shiva is Lord Kailasanathar, and devotees visit on Mondays and full moon days in large numbers.',
     significance: 'Chandra (Moon) Navagraha Sthalam. Famous for prayers for children\'s well-being and health.',
-    imageUrl: wm('Thingalur_Kailasanathar_Temple.jpg'),
+    imageUrl: wm('Kailasanathar Temple Panorama, Thingalur (1).jpg'),
   },
   {
     id: 'keelaperumpallam',
@@ -190,7 +194,7 @@ export const temples: Temple[] = [
     location: 'Thirucherai',
     description: 'A unique Divya Desam where the presiding Lord is depicted with five consorts — a feature found nowhere else among the 108 Divya Desams.',
     significance: 'The only Divya Desam where Vishnu is depicted with five consorts simultaneously.',
-    imageUrl: wm('Thirucherai_Saranathan_Temple.jpg'),
+    imageUrl: wm('Saranathan.JPG'),
   },
   {
     id: 'nathan-koil',
@@ -264,7 +268,7 @@ export const temples: Temple[] = [
     location: 'Mayiladuthurai',
     description: 'One of the Pancha Ranga Kshetrams (five sacred Ranganatha temples), this Divya Desam is located in the Indhalur section of Mayavaram near the Cauvery.',
     significance: 'Part of the five sacred Ranganatha pilgrimages — the divine fragrance (Parimala) of the Lord is legendary.',
-    imageUrl: wm('Parimala_Ranganathaswamy_Temple_Mayiladuthurai.jpg'),
+    imageUrl: wm('Parimala Ranganathar temple, Thiruindalur (21).jpg'),
   },
   {
     id: 'therazhundur',
@@ -272,7 +276,7 @@ export const temples: Temple[] = [
     location: 'Therazhundur',
     description: 'The birthplace of the great Tamil poet Kambar, who wrote the Tamil Ramayana (Kamba Ramayanam) here. The presiding deity is Sri Amaruviappan.',
     significance: 'Birthplace of the poet Kambar, author of the celebrated Tamil Ramayana.',
-    imageUrl: wm('Therazhundur_Amaruviappan_Temple.jpg'),
+    imageUrl: wm('Therazhunthur 9.jpg'),
   },
   {
     id: 'sirupuliyur',
@@ -280,7 +284,7 @@ export const temples: Temple[] = [
     location: 'Mayiladuthurai',
     description: 'The Divya Desam of Arulmaakadal Perumal, located near Kollumangudi. This peaceful temple stands amid rice fields and features exceptional early Chola-era art.',
     significance: 'One of the less-visited but deeply revered Divya Desams, offering an intimate pilgrimage experience.',
-    imageUrl: wm('Sirupuliyur_Temple.jpg'),
+    imageUrl: wm('Sirupuliyur_kirubasamudra_perumaltemple7.jpg'),
   },
   {
     id: 'thalaicchanga-naanmathiyam',
@@ -296,7 +300,7 @@ export const temples: Temple[] = [
     location: 'Sirkazhi',
     description: 'Known as the "Then Tirupathi" (Southern Tirupathi), this highly revered Divya Desam near Sirkazhi draws devotees seeking the blessings equivalent to those at Tirupathi.',
     significance: 'Called "Southern Tirupathi" — considered equal in spiritual merit to the great Tirupathi Tirumala.',
-    imageUrl: wm('Annan_Koil_Sirkazhi.jpg'),
+    imageUrl: wm('Annan KOil.jpg'),
   },
   {
     id: 'thirumananimada-koil',
@@ -314,7 +318,7 @@ export const temples: Temple[] = [
     location: 'Nagapattinam',
     description: 'The Divya Desam of Sowriraja Perumal, one of the five Pancha Krishna Kshetrams. The Lord here is worshipped in the form of Krishna, making this a major pilgrimage for Krishna devotees.',
     significance: 'One of the Pancha Krishna Kshetrams — five sacred sites of Lord Krishna.',
-    imageUrl: wm('Thirukkannapuram_Sowriraja_Perumal_Temple.jpg'),
+    imageUrl: wm('Thirukkannapuram temple tank.jpg'),
   },
   {
     id: 'thirukkannangudi',
@@ -362,7 +366,7 @@ export const temples: Temple[] = [
     location: 'Sirkazhi',
     description: 'One of the eleven sacred Thirunangur Divya Desams. The presiding deity is Vaikunda Nathan, and the temple evokes the celestial abode of Vishnu on earth.',
     significance: 'The divine Vaikunta experience on earth — one of the most revered of the Thirunangur cluster.',
-    imageUrl: wm('Vaikunda_Vinnagaram_Sirkazhi.jpg'),
+    imageUrl: wm('Vaikunda vinnagaram 3.jpg'),
   },
   {
     id: 'arimeya-vinnagaram',
@@ -436,7 +440,7 @@ export const temples: Temple[] = [
     location: 'Thanjavur',
     description: 'A unique Divya Desam that encompasses three separate shrines — Neelamega Perumal, Manikunram, and Thanjai Yaali — all counted as one divine site in the 108 Divya Desams.',
     significance: 'Three shrines, one Divya Desam — a theologically rich site near the great Brihadeeswara temple of Thanjavur.',
-    imageUrl: wm('Thanjai_Mamani_Koil.jpg'),
+    imageUrl: wm('Manikundra Perumal temple, Thanjavur (7).jpg'),
   },
   {
     id: 'thillai-chitrakoodam',
@@ -444,7 +448,7 @@ export const temples: Temple[] = [
     location: 'Chidambaram',
     description: 'Uniquely, this Divya Desam is located inside the world-famous Nataraja (Shiva) temple complex at Chidambaram — representing the rare co-existence of Vishnu and Shiva within one sacred precinct.',
     significance: 'Vishnu and Shiva within one temple — the ultimate symbol of the unity of all Hindu traditions.',
-    imageUrl: wm('Govindaraja_Temple_Chidambaram.jpg'),
+    imageUrl: wm('East Gopuram.jpg'),
   },
   {
     id: 'srimushnam',
@@ -455,6 +459,8 @@ export const temples: Temple[] = [
     imageUrl: wm('Srimushnam_Bhuvaraha_Perumal_Temple.jpg'),
   },
 ];
+
+export const temples: Temple[] = _rawTemples.map(enrich);
 
 export const tours: TourPackage[] = [
   {

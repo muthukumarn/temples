@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { tours, temples } from '../data/temples';
-import { Clock, ArrowRight, Building2 } from 'lucide-react';
+import { Clock, Building2 } from 'lucide-react';
 import ImageWithFallback from '../components/ImageWithFallback';
 import { siteConfig, type SiteCategory } from '../config/site';
 
@@ -66,30 +66,21 @@ const TourList: React.FC = () => {
           {filtered.map(tour => {
             const coverTemple = temples.find(t => t.id === tour.templeIds[0]);
             return (
-              <div key={tour.id} className="card" onClick={() => navigate(`/tours/${tour.id}`)}>
-                <div className="card-image-wrap">
-                  <ImageWithFallback src={coverTemple?.imageUrl} alt={tour.title} className="card-image" />
-                  <div style={{ position: 'absolute', top: '0.875rem', left: '0.875rem' }}>
-                    <span className={`badge ${badgeClass(tour.category)}`}>
-                      {tour.category.replace('-', ' ')}
-                    </span>
+              <div key={tour.id} className="img-card" onClick={() => navigate(`/tours/${tour.id}`)}>
+                <ImageWithFallback src={coverTemple?.imageUrl} alt={tour.title} />
+                <div className="img-card-overlay" />
+                <div className="img-card-top">
+                  <span className={`badge ${badgeClass(tour.category)}`}>
+                    {tour.category.replace('-', ' ')}
+                  </span>
+                  <div className="img-card-num" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <Building2 size={10} /> {tour.templeIds.length} temples
                   </div>
                 </div>
-                <div className="card-content">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                      <Clock size={12} /> {tour.duration}
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                      <Building2 size={12} /> {tour.templeIds.length} temples
-                    </div>
-                  </div>
-                  <h3 className="card-title">{tour.title}</h3>
-                  <p style={{ fontSize: '0.87rem', color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1.25rem' }}>
-                    {tour.description}
-                  </p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--maroon)', fontWeight: 600, fontSize: '0.84rem' }}>
-                    View Temples <ArrowRight size={13} />
+                <div className="img-card-content">
+                  <div className="img-card-title">{tour.title}</div>
+                  <div className="img-card-meta">
+                    <Clock size={12} /> {tour.duration}
                   </div>
                 </div>
               </div>
